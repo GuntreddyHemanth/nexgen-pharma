@@ -5,13 +5,19 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, ClipboardList, Menu, Phone, X } from "lucide-react";
+import { ArrowRight, ChevronDown, ClipboardList, GraduationCap, Menu, Phone, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import type { Service } from "@/lib/services";
 import { Icon } from "./icon";
 import { useRfq } from "./rfq-context";
 
-export function Header({ services }: { services: Pick<Service, "slug" | "title" | "icon" | "summary">[] }) {
+export function Header({
+  services,
+  trainingOpen = false,
+}: {
+  services: Pick<Service, "slug" | "title" | "icon" | "summary">[];
+  trainingOpen?: boolean;
+}) {
   const pathname = usePathname();
   const { lines } = useRfq();
   const [scrolled, setScrolled] = useState(false);
@@ -38,9 +44,29 @@ export function Header({ services }: { services: Pick<Service, "slug" | "title" 
         scrolled ? "bg-white/90 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xl" : "bg-white"
       }`}
     >
+      {trainingOpen && !pathname.startsWith("/training") && (
+        <Link
+          href="/training/register"
+          className="group flex h-8 items-center justify-center gap-2 bg-leaf-600 px-4 text-xs font-semibold text-white lg:hidden"
+        >
+          <GraduationCap className="size-4 shrink-0" aria-hidden />
+          <span className="truncate">Free 1-month online pharma training · Register now</span>
+          <ArrowRight className="size-3.5 shrink-0" aria-hidden />
+        </Link>
+      )}
       <div className="hidden border-b border-line bg-canvas text-xs text-muted lg:block">
         <div className="container-x flex h-9 items-center justify-between">
-          <p>Serving pharma plants across Telangana &amp; Andhra Pradesh · In-house facilities at Hyderabad &amp; Visakhapatnam</p>
+          {trainingOpen ? (
+            <Link href="/training/register" className="group inline-flex items-center gap-2 font-medium text-ink hover:text-brand-700">
+              <span className="rounded-full bg-leaf-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">New</span>
+              Free 1-month online technical training for freshers &amp; professionals.
+              <span className="inline-flex items-center gap-1 font-semibold text-leaf-700 group-hover:underline">
+                Register now <ArrowRight className="size-3.5" aria-hidden />
+              </span>
+            </Link>
+          ) : (
+            <p>Serving pharma plants across Telangana &amp; Andhra Pradesh · In-house facilities at Hyderabad &amp; Visakhapatnam</p>
+          )}
           <div className="flex items-center gap-5">
             <a href={`tel:${site.phones[0].tel}`} className="hover:text-brand-700">{site.phones[0].display}</a>
             <a href={`mailto:${site.email}`} className="hover:text-brand-700">{site.email}</a>
@@ -139,7 +165,7 @@ export function Header({ services }: { services: Pick<Service, "slug" | "title" 
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white lg:hidden"
+            className={`${trainingOpen && !pathname.startsWith("/training") ? "h-[calc(100dvh-6rem)]" : "h-[calc(100dvh-4rem)]"} overflow-y-auto border-t border-line bg-white lg:hidden`}
           >
             <div className="container-x py-6">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted">Services</p>
@@ -160,6 +186,10 @@ export function Header({ services }: { services: Pick<Service, "slug" | "title" 
                       {n.label}
                     </Link>
                   ))}
+                <Link href="/training" className="flex items-center gap-2 rounded-xl px-2 py-2.5 text-lg font-semibold hover:bg-canvas">
+                  Training
+                  {trainingOpen && <span className="rounded-full bg-leaf-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Free</span>}
+                </Link>
                 <Link href="/portal" className="rounded-xl px-2 py-2.5 text-lg font-semibold hover:bg-canvas">
                   Client login
                 </Link>

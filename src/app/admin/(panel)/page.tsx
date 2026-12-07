@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Building2, Clock, Inbox, Trophy } from "lucide-react";
+import { ArrowRight, Building2, Clock, GraduationCap, Inbox, Trophy } from "lucide-react";
 import { AdminHeader, Panel } from "@/components/admin-ui";
 import { q, safe } from "@/lib/db";
 import { dueStatus, fmtDate } from "@/lib/format";
@@ -9,7 +9,7 @@ type Lead = { id: number; ref: string; kind: string; status: LeadStatus; name: s
 type DueCert = { id: number; instrument: string; due_on: string; client_id: number; company: string };
 
 export default async function Dashboard() {
-  const [stats, recent, due, clients] = await Promise.all([
+  const [stats, recent, due, clients, trainees] = await Promise.all([
     safe(
       () =>
         q<{ status: string; n: number }>(`select status, count(*)::int as n from leads group by status`),
@@ -29,6 +29,14 @@ export default async function Dashboard() {
       [],
     ),
     safe(() => q<{ n: number }>(`select count(*)::int as n from clients where active`), []),
+    safe(
+      () =>
+        q<{ today: number; total: number }>(
+          `select count(*) filter (where (created_at at time zone 'Asia/Kolkata')::date = (now() at time zone 'Asia/Kolkata')::date)::int as today,
+                  count(*)::int as total from trainees`,
+        ),
+      [],
+    ),
   ]);
   const count = (s: string) => stats.find((x) => x.status === s)?.n ?? 0;
   const total = stats.reduce((a, b) => a + b.n, 0);
@@ -38,12 +46,19 @@ export default async function Dashboard() {
     { label: "Quoted", value: count("quoted"), icon: Clock, href: "/admin/leads?status=quoted", tone: "text-amber-600" },
     { label: "Won", value: count("won"), icon: Trophy, href: "/admin/leads?status=won", tone: "text-leaf-600" },
     { label: "Portal clients", value: clients[0]?.n ?? 0, icon: Building2, href: "/admin/clients", tone: "text-brand-600" },
+    {
+      label: `Training sign-ups today · ${trainees[0]?.total ?? 0} total`,
+      value: trainees[0]?.today ?? 0,
+      icon: GraduationCap,
+      href: "/admin/training",
+      tone: "text-leaf-600",
+    },
   ];
 
   return (
     <>
       <AdminHeader title="Dashboard" sub={`${total} lead${total === 1 ? "" : "s"} captured from the website so far`} />
-      <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
         {tiles.map((t) => (
           <Link key={t.label} href={t.href} className="rounded-2xl border border-line bg-white p-5 transition hover:border-brand-200">
             <t.icon className={`size-5 ${t.tone}`} aria-hidden />

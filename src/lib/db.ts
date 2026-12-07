@@ -102,6 +102,18 @@ const schema = [
   `create table if not exists testimonials (
      id serial primary key, quote text not null, name text not null, role text not null default '',
      company text not null default '', published boolean not null default true, sort int not null default 0)`,
+  `create table if not exists trainees (
+     id serial primary key, reg_no text unique not null, status text not null default 'new',
+     full_name text not null, dob date, gender text not null default '', mobile text not null, email text not null,
+     address text not null default '', city text not null default '',
+     qualification text not null default '', specialization text not null default '',
+     experience_type text not null default '', experience text not null default '', interests jsonb not null default '[]',
+     emergency_name text not null default '', emergency_relation text not null default '', emergency_mobile text not null default '',
+     place text not null default '', heard_from text not null default '', source text not null default '',
+     notes text not null default '', next_followup date,
+     created_at timestamptz not null default now(), updated_at timestamptz not null default now())`,
+  `create index if not exists trainees_created_idx on trainees (created_at desc)`,
+  `create index if not exists trainees_mobile_idx on trainees (mobile)`,
   `create index if not exists leads_created_idx on leads (created_at desc)`,
   `create index if not exists certs_client_idx on certificates (client_id)`,
   `create index if not exists certs_due_idx on certificates (due_on)`,

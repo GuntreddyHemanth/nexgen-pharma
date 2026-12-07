@@ -3,9 +3,11 @@ import { Footer } from "@/components/footer";
 import { WhatsAppFab } from "@/components/whatsapp-fab";
 import { RfqProvider } from "@/components/rfq-context";
 import { site } from "@/lib/site";
-import { getServices } from "@/lib/content";
+import { getServices, getTrainingCampaign } from "@/lib/content";
 
-export const revalidate = 300;
+// Admin edits refresh pages instantly (revalidatePath); this hourly refresh is only a safety net
+// and keeps the free-tier database asleep most of the time.
+export const revalidate = 3600;
 
 const jsonLd = (services: Awaited<ReturnType<typeof getServices>>) => ({
   "@context": "https://schema.org",
@@ -38,7 +40,7 @@ const jsonLd = (services: Awaited<ReturnType<typeof getServices>>) => ({
 });
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const services = await getServices();
+  const [services, campaign] = await Promise.all([getServices(), getTrainingCampaign()]);
   return (
     <>
         <a
@@ -48,7 +50,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           Skip to content
         </a>
         <RfqProvider>
-          <Header services={services.map(({ slug, title, icon, summary }) => ({ slug, title, icon, summary }))} />
+          <Header
+            services={services.map(({ slug, title, icon, summary }) => ({ slug, title, icon, summary }))}
+            trainingOpen={campaign.open}
+          />
           <main id="main">{children}</main>
           <Footer />
           <WhatsAppFab />

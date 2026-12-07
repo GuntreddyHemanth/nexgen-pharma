@@ -92,6 +92,19 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   );
 }
 
+export type TrainingCampaign = { open: boolean; batch: string };
+
+/** Training campaign switch (admin → Training). Open by default until an admin closes it. */
+export async function getTrainingCampaign(): Promise<TrainingCampaign> {
+  return safe(
+    async () => ({
+      open: (await getSetting("training_open")) !== "0",
+      batch: (await getSetting("training_batch")) ?? "",
+    }),
+    { open: true, batch: "" },
+  );
+}
+
 export async function hasCatalogue() {
   return safe(async () => !!(await getSetting("catalogue_file_id")), false);
 }

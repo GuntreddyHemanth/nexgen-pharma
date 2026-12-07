@@ -15,6 +15,7 @@ import {
 import { saveUpload, UploadError } from "@/lib/files";
 import type { Service } from "@/lib/services";
 import { LEAD_STATUSES } from "@/lib/leads";
+import { TRAINEE_STATUSES } from "@/lib/training";
 
 const s = (fd: FormData, k: string, max = 2000) => String(fd.get(k) ?? "").trim().slice(0, max);
 const lines = (v: string) => v.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -56,6 +57,38 @@ export async function deleteLead(fd: FormData) {
   await requireAdmin();
   await q(`delete from leads where id = $1`, [Number(fd.get("id"))]);
   back("/admin/leads", "Lead deleted");
+}
+
+/* ---------------- training ---------------- */
+
+export async function updateTrainee(fd: FormData) {
+  await requireAdmin();
+  const id = Number(fd.get("id"));
+  const status = s(fd, "status");
+  if (!TRAINEE_STATUSES.includes(status as (typeof TRAINEE_STATUSES)[number])) back(`/admin/training/${id}`, "Invalid status", "err");
+  const next = s(fd, "next_followup", 10);
+  await q(`update trainees set status = $1, notes = $2, next_followup = $3, updated_at = now() where id = $4`, [
+    status,
+    s(fd, "notes", 5000),
+    /^\d{4}-\d{2}-\d{2}$/.test(next) ? next : null,
+    id,
+  ]);
+  back(`/admin/training/${id}`, "Registration updated");
+}
+
+export async function deleteTrainee(fd: FormData) {
+  await requireAdmin();
+  await q(`delete from trainees where id = $1`, [Number(fd.get("id"))]);
+  back("/admin/training", "Registration deleted");
+}
+
+export async function saveTrainingSettings(fd: FormData) {
+  await requireAdmin();
+  await setSetting("training_open", fd.get("open") === "on" ? "1" : "0");
+  const batch = s(fd, "batch", 80);
+  await setSetting("training_batch", batch || null);
+  refreshSite();
+  back("/admin/training#campaign", fd.get("open") === "on" ? "Campaign is live on the website" : "Campaign hidden from the website");
 }
 
 /* ---------------- catalogue ---------------- */

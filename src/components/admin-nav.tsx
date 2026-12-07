@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, Building2, Images, Inbox, LayoutDashboard, Newspaper, Wrench } from "lucide-react";
+import { Boxes, Building2, GraduationCap, Images, Inbox, LayoutDashboard, Newspaper, Wrench } from "lucide-react";
 
 const items = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
+  { href: "/admin/training", label: "Training registrations", icon: GraduationCap },
   { href: "/admin/clients", label: "Clients & certificates", icon: Building2 },
   { href: "/admin/catalogue", label: "Materials catalogue", icon: Boxes },
   { href: "/admin/services", label: "Services", icon: Wrench },

@@ -82,7 +82,8 @@ export async function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/training" className="hover:text-white">Training</Link>
             <Link href="/gallery" className="hover:text-white">Gallery</Link>
             <Link href="/insights" className="hover:text-white">Insights</Link>
             <Link href="/portal" className="hover:text-white">Client login</Link>

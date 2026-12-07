@@ -6,7 +6,8 @@ import { Reveal } from "@/components/reveal";
 import { IconTile } from "@/components/icon";
 import { CtaBand } from "@/components/cta-band";
 import { pillars } from "@/lib/services";
-import { getCategories, getMedia, getServices, getTestimonials } from "@/lib/content";
+import { getCategories, getMedia, getServices, getTestimonials, getTrainingCampaign } from "@/lib/content";
+import { TrainingSpotlight } from "@/components/training-spotlight";
 import { Quote } from "lucide-react";
 import { approach, clusters, industries } from "@/lib/site";
 
@@ -32,16 +33,23 @@ const comparison = [
 const industryIcons = [Pill, FlaskConical, HeartPulse, Leaf];
 
 export default async function Home() {
-  const [services, categories, testimonials, logos] = await Promise.all([
+  const [services, categories, testimonials, logos, campaign] = await Promise.all([
     getServices(),
     getCategories(),
     getTestimonials(),
     getMedia("logo"),
+    getTrainingCampaign(),
   ]);
   return (
     <>
+      {campaign.open && <TrainingSpotlight batch={campaign.batch} />}
+
       {/* HERO */}
-      <section className="relative overflow-hidden bg-brand-950 pb-20 pt-28 text-white sm:pt-36 lg:pb-28 lg:pt-44">
+      <section
+        className={`relative overflow-hidden bg-brand-950 pb-20 text-white lg:pb-28 ${
+          campaign.open ? "pt-20 sm:pt-24 lg:pt-28" : "pt-28 sm:pt-36 lg:pt-44"
+        }`}
+      >
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black_25%,transparent_70%)]" />
         <div className="absolute -left-40 top-20 size-[36rem] rounded-full bg-brand-600/35 blur-3xl" />
         <div className="absolute -right-20 bottom-0 size-[28rem] rounded-full bg-leaf-500/15 blur-3xl" />
