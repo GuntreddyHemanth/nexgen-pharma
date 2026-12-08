@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, CheckCircle2, ChevronDown, Clock, GraduationCap, Laptop, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckCircle2, ChevronDown, GraduationCap, Laptop, MessageCircle, Phone } from "lucide-react";
 import { Button, PageHero, SectionHeading } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { TrainingIcon } from "@/components/training-spotlight";
@@ -11,14 +11,13 @@ import { eligibility, faqs, rules, syllabus, training, trainingAreas, whyJoin } 
 export const metadata: Metadata = {
   title: "Free Online Pharma Training for Freshers & Professionals",
   description:
-    "Free one-month online technical training in pharma engineering, production, QC, QA, warehouse, CSV and equipment qualification (DQ/IQ/OQ/PQ). For ITI, Intermediate, degree, diploma and B.Tech candidates.",
+    "Free online technical training in pharma engineering, production, QC, QA, warehouse, CSV and equipment qualification (DQ/IQ/OQ/PQ). For ITI, Intermediate, degree, B.Pharm, diploma and B.Tech candidates.",
   alternates: { canonical: "/training" },
 };
 
 export default async function TrainingPage() {
   const campaign = await getTrainingCampaign();
   const facts = [
-    { icon: Clock, label: "Duration", value: training.duration },
     { icon: Laptop, label: "Mode", value: "Online" },
     { icon: GraduationCap, label: "For", value: "Freshers & professionals" },
     { icon: CalendarDays, label: "Next batch", value: campaign.batch || "Enrolling now" },
@@ -31,7 +30,7 @@ export default async function TrainingPage() {
     description: metadata.description,
     provider: { "@type": "Organization", name: site.name, sameAs: site.url },
     offers: { "@type": "Offer", price: 0, priceCurrency: "INR", category: "Free" },
-    hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online", courseWorkload: "P1M" },
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "Online" },
   };
 
   return (
@@ -59,7 +58,7 @@ export default async function TrainingPage() {
             See the syllabus
           </Button>
         </div>
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
+        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-3">
           {facts.map((f) => (
             <div key={f.label}>
               <dt className="flex items-center gap-1.5 text-xs text-brand-100/70">
@@ -91,7 +90,7 @@ export default async function TrainingPage() {
       {/* SYLLABUS */}
       <section id="syllabus" className="scroll-mt-24 bg-canvas py-16 sm:py-24">
         <div className="container-x">
-          <SectionHeading eyebrow="Course content" title="Four weeks, from plant basics to validation." />
+          <SectionHeading eyebrow="Course content" title="From plant basics to validation." />
           <ol className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {syllabus.map((w, i) => (
               <Reveal key={w.week} delay={i * 0.06}>

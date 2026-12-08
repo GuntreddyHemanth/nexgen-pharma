@@ -7,8 +7,9 @@ import { site, whatsappLink } from "@/lib/site";
 import { genders, heardFrom, qualifications, trainingAreas } from "@/lib/training";
 
 const steps = [
-  { title: "About you", fields: ["fullName", "dob", "gender", "mobile", "email", "address", "city"] },
-  { title: "Education", fields: ["qualification", "specialization", "experienceType", "experience"] },
+  // Only name, gender, mobile and email are required; date of birth is checked only when filled in.
+  { title: "About you", fields: ["fullName", "dob", "gender", "mobile", "email"] },
+  { title: "Education", fields: [] as string[] },
 ];
 
 const messages: Record<string, string> = {
@@ -17,11 +18,6 @@ const messages: Record<string, string> = {
   gender: "Select your gender.",
   mobile: "Enter a valid 10-digit mobile number.",
   email: "Enter a valid email address.",
-  address: "Enter your present address.",
-  city: "Enter your city or town.",
-  qualification: "Select your highest qualification.",
-  experienceType: "Choose fresher or experienced.",
-  experience: "Tell us briefly about your experience.",
 };
 
 type Done = { regNo: string; name: string; duplicate?: boolean };
@@ -32,16 +28,13 @@ function clientCheck(fd: FormData, fields: string[]) {
   const bad: string[] = [];
   for (const f of fields) {
     if (f === "fullName" && (v(f).length < 3 || !/^[\p{L} .'-]+$/u.test(v(f)))) bad.push(f);
-    else if (f === "dob") {
+    else if (f === "dob" && v(f)) {
       const t = Date.parse(v(f));
       const age = (Date.now() - t) / (365.25 * 864e5);
       if (isNaN(t) || age < 15 || age > 65) bad.push(f);
     } else if (f === "mobile" && !/^[6-9]\d{9}$/.test(mob(f))) bad.push(f);
     else if (f === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v(f))) bad.push(f);
-    else if (f === "address" && v(f).length < 5) bad.push(f);
-    else if (f === "experience" && v("experienceType") === "Experienced" && v(f).length < 2) bad.push(f);
-    else if (["gender", "city", "qualification", "experienceType"].includes(f) && v(f).length < 2)
-      bad.push(f);
+    else if (f === "gender" && !v(f)) bad.push(f);
   }
   return bad;
 }
@@ -212,7 +205,7 @@ export function TrainingForm({ batch }: { batch?: string }) {
                 <input name="fullName" autoComplete="name" className={cls("fullName")} placeholder="e.g. Ravi Kumar Reddy" {...aria("fullName")} />
               </L>
             </div>
-            <L bad={bad} label="Date of birth" f="dob">
+            <L bad={bad} label="Date of birth" f="dob" req={false}>
               <input name="dob" type="date" max={maxDob} min="1960-01-01" className={cls("dob")} {...aria("dob")} />
             </L>
             <div className="grid content-start gap-1.5 text-sm font-medium" role="radiogroup" aria-label="Gender">
@@ -254,11 +247,11 @@ export function TrainingForm({ batch }: { batch?: string }) {
               <input name="email" type="email" autoComplete="email" className={cls("email")} placeholder="you@gmail.com" {...aria("email")} />
             </L>
             <div className="sm:col-span-2">
-              <L bad={bad} label="Present address" f="address">
+              <L bad={bad} label="Present address" f="address" req={false}>
                 <textarea name="address" rows={2} autoComplete="street-address" className={`${cls("address")} resize-y`} placeholder="House no., street, area" {...aria("address")} />
               </L>
             </div>
-            <L bad={bad} label="City / town" f="city">
+            <L bad={bad} label="City / town" f="city" req={false}>
               <input name="city" autoComplete="address-level2" className={cls("city")} placeholder="e.g. Hyderabad" {...aria("city")} />
             </L>
           </div>
@@ -268,11 +261,9 @@ export function TrainingForm({ batch }: { batch?: string }) {
         <fieldset className={step === 1 ? "grid gap-5" : "hidden"}>
           <legend className="mb-5 text-lg font-bold">Educational &amp; professional details</legend>
           <div className="grid gap-5 sm:grid-cols-2">
-            <L bad={bad} label="Highest qualification" f="qualification">
+            <L bad={bad} label="Highest qualification" f="qualification" req={false}>
               <select name="qualification" defaultValue="" className={cls("qualification")} {...aria("qualification")}>
-                <option value="" disabled>
-                  Select
-                </option>
+                <option value="">Select</option>
                 {qualifications.map((q) => (
                   <option key={q}>{q}</option>
                 ))}
@@ -283,7 +274,7 @@ export function TrainingForm({ batch }: { batch?: string }) {
             </L>
             <div className="grid content-start gap-1.5 text-sm font-medium sm:col-span-2" role="radiogroup" aria-label="Fresher or experienced">
               <span>
-                Fresher / Experienced <span className="text-red-500">*</span>
+                Fresher / Experienced
               </span>
               <div className="grid grid-cols-2 gap-2 sm:max-w-sm">
                 {["Fresher", "Experienced"].map((t) => (
@@ -303,7 +294,7 @@ export function TrainingForm({ batch }: { batch?: string }) {
             </div>
             {experienced && (
               <div className="sm:col-span-2">
-                <L bad={bad} label="Experience" f="experience">
+                <L bad={bad} label="Experience" f="experience" req={false}>
                   <input name="experience" className={cls("experience")} placeholder="e.g. 2 years in QC at ABC Pharma" {...aria("experience")} />
                 </L>
               </div>

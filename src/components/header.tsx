@@ -50,7 +50,7 @@ export function Header({
           className="group flex h-8 items-center justify-center gap-2 bg-leaf-600 px-4 text-xs font-semibold text-white lg:hidden"
         >
           <GraduationCap className="size-4 shrink-0" aria-hidden />
-          <span className="truncate">Free 1-month online pharma training · Register now</span>
+          <span className="truncate">Free online pharma training · Register now</span>
           <ArrowRight className="size-3.5 shrink-0" aria-hidden />
         </Link>
       )}
@@ -59,7 +59,7 @@ export function Header({
           {trainingOpen ? (
             <Link href="/training/register" className="group inline-flex items-center gap-2 font-medium text-ink hover:text-brand-700">
               <span className="rounded-full bg-leaf-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">New</span>
-              Free 1-month online technical training for freshers &amp; professionals.
+              Free online technical training for freshers &amp; professionals.
               <span className="inline-flex items-center gap-1 font-semibold text-leaf-700 group-hover:underline">
                 Register now <ArrowRight className="size-3.5" aria-hidden />
               </span>

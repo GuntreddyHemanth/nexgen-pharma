@@ -3,11 +3,10 @@
 
 export const training = {
   name: "Online Technical Trainings",
-  programme: "One-Month Pharmaceutical & Medical Equipment Training",
+  programme: "Pharmaceutical & Medical Equipment Training",
   headline: "Online Technical Trainings for Freshers & Experienced Professionals",
   sub: "Build your career in the pharma industry",
   motto: ["Learn", "Upskill", "Grow"],
-  duration: "1 Month",
   closing: "Learn Today… Lead Tomorrow… with Nexgen Pharma Enterprises LLP",
 };
 
@@ -36,7 +35,7 @@ export const qualifications = [
 ] as const;
 
 /** Shown on the poster section as "who can join". */
-export const eligibility = ["ITI", "Intermediate", "BA / B.Com", "B.Sc / M.Sc", "Any Diploma", "B.Tech"];
+export const eligibility = ["ITI", "Intermediate", "BA / B.Com", "B.Sc / M.Sc", "B.Pharm / M.Pharm", "Any Diploma", "B.Tech"];
 
 export const whyJoin = [
   { title: "Expert-led practical sessions", body: "Learn from engineers who qualify and validate pharma equipment every week." },
@@ -47,22 +46,22 @@ export const whyJoin = [
 
 export const syllabus = [
   {
-    week: "Week 1",
+    week: "Module 1",
     title: "GMP, safety & industry overview",
     points: ["How a pharma plant works", "GMP basics and documentation", "Safety and cleanroom behaviour"],
   },
   {
-    week: "Week 2",
+    week: "Module 2",
     title: "Plant utilities & engineering systems",
     points: ["HVAC, water and compressed air systems", "Engineering maintenance practices", "Utility monitoring"],
   },
   {
-    week: "Week 3",
+    week: "Module 3",
     title: "Pharmaceutical & medical equipment",
     points: ["Process and lab equipment", "Critical instruments", "Calibration fundamentals"],
   },
   {
-    week: "Week 4",
+    week: "Module 4",
     title: "Qualification, validation & quality systems",
     points: ["URS, DQ / IQ / OQ / PQ", "FAT / SAT and calibration", "Risk-based requalification"],
   },
@@ -78,11 +77,11 @@ export const rules = [
 export const faqs = [
   {
     q: "Is the training really free?",
-    a: "Yes. The one-month online training is free. Register with the form and our team will call you with the batch details.",
+    a: "Yes. The online training is free. Register with the form and our team will call you with the batch details.",
   },
   {
     q: "Who can join?",
-    a: "Freshers and working professionals with ITI, Intermediate, a degree (BA, B.Com, B.Sc, M.Sc), any diploma or B.Tech.",
+    a: "Freshers and working professionals with ITI, Intermediate, a degree (BA, B.Com, B.Sc, M.Sc), B.Pharm / M.Pharm, any diploma or B.Tech.",
   },
   {
     q: "Is it online?",

@@ -60,9 +60,18 @@ export function TrainingSpotlight({ batch }: { batch?: string }) {
                 </span>
                 Now enrolling
               </span>
-              <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-100">
-                {batch || "Free · 1-month online programme"}
-              </span>
+              <p className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-3 pr-4 text-sm font-bold text-brand-800 shadow-[0_8px_24px_-12px_rgb(15_37_87/0.35)] ring-1 ring-brand-100 sm:text-base">
+                <TrendingUp className="size-4 shrink-0 text-leaf-500 sm:size-5" aria-hidden />
+                <span>
+                  Build your career in the{" "}
+                  <span className="bg-gradient-to-r from-leaf-600 via-leaf-500 to-brand-600 bg-clip-text font-extrabold uppercase tracking-wide text-transparent">
+                    Pharma Industry
+                  </span>
+                </span>
+              </p>
+              {batch && (
+                <span className="rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-brand-700 ring-1 ring-brand-100">{batch}</span>
+              )}
             </div>
 
             <p className="mt-6 font-display text-lg font-bold italic text-brand-700 sm:text-xl">
@@ -71,14 +80,11 @@ export function TrainingSpotlight({ batch }: { batch?: string }) {
             <h2 id="training-spotlight" className="mt-2 text-[2.1rem] font-extrabold leading-[1.08] text-ink sm:text-5xl lg:text-[3.3rem]">
               Online <span className="text-leaf-600">Technical Trainings</span> for Freshers &amp; Experienced Professionals
             </h2>
-            <p className="mt-4 text-lg font-semibold text-brand-800 sm:text-xl">
-              Build your career in the <span className="text-leaf-600">pharma industry</span>
-            </p>
 
             <div className="mt-6 inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-amber-300 to-yellow-200 px-5 py-3 shadow-[0_12px_30px_-14px_rgb(217_119_6/0.6)] -rotate-1">
               <Sparkles className="size-6 text-red-600" aria-hidden />
               <p className="font-display text-lg font-extrabold leading-tight text-brand-900 sm:text-xl">
-                <span className="text-red-600">FREE</span> {training.duration} online training · open for all
+                <span className="text-red-600">Free</span> online training · open to all
               </p>
             </div>
 

@@ -64,17 +64,15 @@ export async function POST(req: Request) {
 
   const errors: string[] = [];
   if (d.fullName.length < 3 || !/^[\p{L} .'-]+$/u.test(d.fullName)) errors.push("fullName");
-  const dob = /^\d{4}-\d{2}-\d{2}$/.test(d.dob) ? new Date(d.dob) : null;
-  const age = dob ? (Date.now() - dob.getTime()) / (365.25 * 864e5) : 0;
-  if (!dob || isNaN(age) || age < 15 || age > 65) errors.push("dob");
+  // Required: name, gender, mobile, email. Everything else is optional (date of birth checked only if given).
+  if (d.dob) {
+    const dob = /^\d{4}-\d{2}-\d{2}$/.test(d.dob) ? new Date(d.dob) : null;
+    const age = dob ? (Date.now() - dob.getTime()) / (365.25 * 864e5) : NaN;
+    if (isNaN(age) || age < 15 || age > 65) errors.push("dob");
+  }
   if (!d.gender) errors.push("gender");
   if (!d.mobile) errors.push("mobile");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) errors.push("email");
-  if (d.address.length < 5) errors.push("address");
-  if (d.city.length < 2) errors.push("city");
-  if (!d.qualification) errors.push("qualification");
-  if (!d.experienceType) errors.push("experienceType");
-  if (d.experienceType === "Experienced" && d.experience.length < 2) errors.push("experience");
   if (errors.length)
     return NextResponse.json({ ok: false, error: "Please check the highlighted fields.", fields: errors }, { status: 422 });
 
@@ -105,7 +103,7 @@ export async function POST(req: Request) {
          experience_type, experience, interests, heard_from, source)
        values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15)`,
       [
-        regNo, d.fullName, d.dob, d.gender, d.mobile, d.email, d.address, d.city, d.qualification, d.specialization,
+        regNo, d.fullName, d.dob || null, d.gender, d.mobile, d.email, d.address, d.city, d.qualification, d.specialization,
         d.experienceType, d.experience, JSON.stringify(d.interests), d.heardFrom, d.source,
       ],
     );
@@ -135,7 +133,7 @@ export async function POST(req: Request) {
     .map(([k, v]) => `<tr><td style="padding:6px 12px;color:#55607a;vertical-align:top">${k}</td><td style="padding:6px 12px"><b>${esc(v)}</b></td></tr>`)
     .join("");
 
-  const subject = `Training registration ${regNo}: ${d.fullName} (${d.qualification})`;
+  const subject = `Training registration ${regNo}: ${d.fullName}${d.qualification ? ` (${d.qualification})` : ""}`;
   await Promise.all([
     sendEmail({
       to: adminInbox(),

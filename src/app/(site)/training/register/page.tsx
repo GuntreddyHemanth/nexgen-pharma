@@ -7,7 +7,7 @@ import { training } from "@/lib/training";
 
 export const metadata: Metadata = {
   title: "Register: Free Online Pharma Training",
-  description: "Register for Nexgen Pharma's free one-month online technical training for freshers and experienced professionals.",
+  description: "Register for Nexgen Pharma's free online technical training for freshers and experienced professionals.",
   alternates: { canonical: "/training/register" },
 };
 
@@ -21,11 +21,11 @@ export default async function RegisterPage() {
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow">Trainee registration</p>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">{training.programme}</h1>
-          <p className="mt-4 text-muted">Fill in your details in two short steps. It takes about two minutes.</p>
+          <p className="mt-4 text-muted">Only name, mobile, email and gender are required. It takes about a minute.</p>
           <ul className="mt-6 grid gap-3 text-sm">
             {[
               [CheckCircle2, "100% free, open for all"],
-              [Clock, `${training.duration} programme${campaign.batch ? ` · ${campaign.batch}` : ""}`],
+              ...(campaign.batch ? [[Clock, campaign.batch]] : []),
               [Laptop, "Online, join from anywhere"],
               [ShieldCheck, "Your details are kept private"],
             ].map(([I, t]) => {
